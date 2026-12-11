@@ -4,3 +4,6 @@ node_modules/
 .pi/
 __pycache__/
 *.log
+
+smoke/out.jsonl
+smoke/err.txt

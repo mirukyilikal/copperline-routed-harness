@@ -1,0 +1,9 @@
+== google gemini-4-hydrogen
+exit 0
+error {"input":0,"output":0,"cacheRead":0,"cacheWrite":0,"totalTokens":0,"cost":{"input":0,"output":0,"cacheRead":0,"cacheWrite":0,"total":0}} {"error":{"message":"{\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n","code":503,"status":"Service Unavailable"}} 
+toolUse {"input":1365,"output":65,"cacheRead":0,"cacheWrite":0,"reasoning":38,"totalTokens":1430,"cost":{"input":0.0020475,"output":0.0004875,"cacheRead":0,"cacheWrite":0,"total":0.002535,"totalFromProvider":false}}  
+stop {"input":1455,"output":88,"cacheRead":0,"cacheWrite":0,"reasoning":59,"totalTokens":1543,"cost":{"input":0.0021825,"output":0.00066,"cacheRead":0,"cacheWrite":0,"total":0.0028425,"totalFromProvider":false}}  The sum of the numbers in `items.csv` (17 + 25 + 31) is **73**.
+== openrouter nvidia/nemotron-3-ultra-550b-a55b:free
+exit 0
+toolUse {"input":1711,"output":85,"cacheRead":0,"cacheWrite":0,"reasoning":34,"totalTokens":1796,"cost":{"input":0,"output":0,"cacheRead":0,"cacheWrite":0,"total":0,"totalFromProvider":true}}  
+stop {"input":1827,"output":70,"cacheRead":0,"cacheWrite":0,"reasoning":43,"totalTokens":1897,"cost":{"input":0,"output":0,"cacheRead":0,"cacheWrite":0,"total":0,"totalFromProvider":true}}  The sum of the numbers in items.csv is **73** (17 + 25 + 31).
