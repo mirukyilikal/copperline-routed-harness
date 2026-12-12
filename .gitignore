@@ -7,3 +7,35 @@ __pycache__/
 
 smoke/out.jsonl
 smoke/err.txt
+
+# Local credentials and provider state
+config/auth.json
+config/models-store.json
+
+check_keys.sh
+
+# Older diagnostic runs
+smoke-runs/
+smoke-runs-2/
+smoke-runs-3/
+# Downloaded benchmark packages (do not submit)
+heldout-tasks/
+
+# Local task fixtures
+smoke-task/
+
+# Generated Harbor run directories
+heldout-runs-*/
+heldout-runs-a/
+smoke-runs-router-*/
+
+# Local Pi settings and model configuration
+config/settings.json
+config/models.json
+
+# Local diagnostic scripts
+check_keys.sh
+
+# Python-generated files
+__pycache__/
+*.pyc

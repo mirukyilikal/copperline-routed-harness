@@ -18,7 +18,7 @@ The router uses two model tiers:
 
 The current implementation checks the latest user message for complexity keywords and message length. A matching task is routed to the strong model; otherwise, it starts with the budget model.
 
-The policy requires human approval before destructive or security-sensitive execution. Model selection alone does not authorize an operation.
+The policy requires human approval before destructive or security-sensitive execution. This is a documented policy requirement, not an automatically enforced approval gate in the current router. Model selection alone does not authorize an operation.
 
 ## 3. Continuation and Switching
 
@@ -46,13 +46,14 @@ A new user request can be routed independently. Tool continuations normally rema
 
 ## 6. Testing and Evidence
 
-Initial tests have verified:
+Harbor smoke tests have verified two routing paths end to end:
 
-- A routine request reached OpenRouter GPT-6 Luna.
-- A complex architecture request reached Google Gemini 4 Hydrogen.
-- A multi-step tool interaction stayed on the budget model across continuations.
-- Pi session traces recorded the selected virtual model, physical provider/model, usage, latency, and outcomes.
+- A routine task reached OpenRouter GPT-6 Luna and passed verification (reward 1.0).
+- A task containing a debugging request reached Google Gemini 4 Hydrogen and passed verification (reward 1.0).
+- Pi session traces recorded the selected virtual model, physical provider/model, and routing reason.
 
-A test using an invalid OpenRouter key returned an authentication error. It did not trigger a retry, so it does not prove budget-to-strong escalation. The retry-escalation path remains an open test requirement.
+The retry-escalation path from a failed budget model to the strong model has not yet been successfully verified end to end. An invalid API-key test failed before Pi started and therefore did not test router fallback.
 
-The recorded traces are in `traces/`. No held-out benchmark results are claimed in this design document.
+The recorded traces are in `traces/`, and the Harbor smoke-test results are in `smoke-runs-router-1/` and `smoke-runs-router-strong/`.
+
+Five unique held-out tasks were evaluated, with Task 1 tested under both A and B configurations. Configuration B achieved reward 1.0 on Copier and FuseSoC, reward 0.0 on Hermes Web UI and PyInfra, and an inconclusive verifier result on ytmusicapi. See `RESULTS.md` for detailed outcomes. These results do not establish general model superiority or production readiness.

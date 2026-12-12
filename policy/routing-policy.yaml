@@ -1,0 +1,47 @@
+version: "1.0.0"
+
+purpose: "Route coding tasks to the least expensive suitable model."
+
+models:
+  budget:
+    provider: "openrouter"
+    id: "openai/gpt-6-luna"
+    task_cost_ceiling_usd: 0.05
+  strong:
+    provider: "google"
+    id: "gemini-4-hydrogen"
+    task_cost_ceiling_usd: 0.25
+
+targets:
+  median_call_latency_seconds: 10
+
+routing:
+  routine:
+    tier: "budget"
+    thinking: "low"
+  complex_or_sensitive:
+    tier: "strong"
+    thinking: "high"
+  retry_after_budget_failure:
+    tier: "strong"
+    thinking: "high"
+  continuation:
+    rule: "Keep the previously selected model."
+
+sensitive_categories:
+  - authentication
+  - authorization
+  - secrets_and_credentials
+  - payment_logic
+  - security_configuration
+  - production_deployment
+
+safety:
+  - "Never expose API keys or credentials."
+  - "Require human approval before destructive operations."
+  - "Verify changes and tests before claiming success."
+  - "Record model switches and their reasons."
+
+notes:
+  - "Cost ceilings and latency are policy targets, not measured results."
+  - "Human approval is a policy requirement; the current router does not enforce it automatically."

@@ -25,3 +25,11 @@ These are forecasts made before held-out benchmark evaluation. They are predicti
 - **Main failure risk:** Treating this as a dashboard-only problem or deleting records instead of fixing the parser.
 - **Basis:** The scenario's schema rollout, stakeholder facts, evidence sources, and available actions.
 
+
+## Calibration limitation
+
+The two forecasts above concern Copperline incident scenarios. They are not forecasts for the five SWE-bench held-out tasks evaluated in `RESULTS.md`.
+
+Therefore, their probabilities cannot be used to calculate calibration against the held-out benchmark outcomes. No task-specific probability forecasts were recorded for those five tasks before evaluation, so a valid held-out calibration score is unavailable.
+
+This limitation is reported transparently rather than creating retrospective predictions.

@@ -1,0 +1,19 @@
+job_name: copperline-agent-test
+
+agents:
+  - import_path: copperline_pi:CopperlinePi
+    model_name: copperline/auto
+    model_api_key_name: OPENROUTER_API_KEY
+
+environment:
+  type: docker
+  env:
+    PI_CODING_AGENT_DIR: /root/.pi/agent
+  mounts:
+    - type: bind
+      source: /home/miruk/copperline-routed-harness/extension
+      target: /work/extension
+      read_only: true
+    - type: bind
+      source: /home/miruk/copperline-routed-harness/config
+      target: /root/.pi/agent
