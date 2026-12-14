@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Copperline Model Router</title>
+<meta name="claude:search" content="A project dashboard for the Copperline Model Router, which sends coding tasks to a budget or a strong AI model. Shows routing rules, held-out SWE-bench test results, smoke test costs and known gaps.">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#eef2f3;--ink:#132a33;--mute:#4d656e;--panel:#fff;--line:#c9d5d8;--copper:#a5541f;--pass:#1f7a5c;--fail:#b3363b;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#0e1d24;--ink:#e6eef0;--mute:#9db3bb;--panel:#162a33;--line:#2d4651;--copper:#e8945a;--pass:#4fc49a;--fail:#f07a7e}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#0e1d24;--ink:#e6eef0;--mute:#9db3bb;--panel:#162a33;--line:#2d4651;--copper:#e8945a;--pass:#4fc49a;--fail:#f07a7e}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Source Sans 3",system-ui,sans-serif}
+main{max-width:860px;margin:auto;padding:32px 20px 56px}
+h1,h2{font-family:"Bricolage Grotesque",system-ui,sans-serif;line-height:1.1}
+h1{font-size:clamp(2.2rem,7vw,3.8rem);font-weight:800;margin:0 0 12px}
+h2{font-size:1.5rem;margin:48px 0 14px}
+p{max-width:68ch}a{color:var(--copper)}
+.routes{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+.route{background:var(--panel);padding:16px 18px;border-left:6px solid var(--copper);border-radius:4px}
+.route.b{border-color:var(--ink)}
+.route strong{display:block;font-size:1.2rem}
+.task{background:var(--panel);padding:14px 18px;margin-bottom:8px;border-radius:4px}
+.row{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.cells{display:flex;flex-wrap:wrap;gap:3px;margin:8px 0}
+.cells i{width:16px;height:16px;border-radius:2px;background:var(--pass)}
+.cells i.f{background:var(--fail)}
+.cells i.n{background:none;border:2px dashed var(--mute)}
+.mute{color:var(--mute);margin:0}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;min-width:480px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line)}
+li{margin-bottom:6px}
+textarea{display:block;width:100%;margin:6px 0 10px;padding:12px;font:inherit;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:4px}
+button{font:inherit;font-weight:600;padding:10px 20px;border:0;border-radius:4px;background:var(--ink);color:var(--bg);cursor:pointer;margin-bottom:12px}
+</style>
+</head>
+<body>
+<main>
+<h1>Copperline Model Router</h1>
+<p>A Pi extension that sends each coding task to a budget model or a stronger one, depending on how complex or sensitive it looks. Built by Miruk Yilikal.</p>
+<p><a href="https://github.com/mirukyilikal/copperline-routed-harness" target="_blank" rel="noopener">View the code on GitHub</a></p>
+
+<h2 style="margin-top:28px">Try the router</h2>
+<label for="q">Describe a coding task</label>
+<textarea id="q" rows="3" placeholder="Debug the login authentication error"></textarea>
+<button id="go" type="button">Check route</button>
+<div class="route" id="out" role="status" hidden></div>
+<ul id="hist"></ul>
+<p class="mute">This runs the router’s first-request rules in your browser. It doesn’t call either model.</p>
+
+<h2>How it routes</h2>
+<div class="routes">
+<div class="route"><strong>Routine task</strong>OpenRouter GPT-6 Luna, low thinking</div>
+<div class="route b"><strong>Complex or sensitive task</strong>Google Gemini 4 Hydrogen, high thinking</div>
+</div>
+<p>Tool continuations stay on the same model. A retry after a budget failure is designed to escalate, but this hasn’t been verified end to end.</p>
+
+<h2>Held-out results on GPT-6 Luna</h2>
+<p>Mean reward 0.40 across five SWE-bench tasks. One square is one verifier test: solid green passed, red failed, dashed not found.</p>
+<div id="tasks"></div>
+<p class="mute">The ytmusicapi result is inconclusive, so 0.40 is not a confirmed success rate. Gemini 4 Hydrogen was also run on Hermes Web UI only: 4 of 8 passed, reward 0.0.</p>
+
+<h2>Smoke tests</h2>
+<div class="scroll"><table>
+<tr><th>Route</th><th>Reward</th><th>Input tokens</th><th>Output tokens</th><th>Cost (USD)</th></tr>
+<tr><td>Routine, GPT-6 Luna</td><td>1.0</td><td>2,223</td><td>52</td><td>0.000179</td></tr>
+<tr><td>Debugging, Gemini 4 Hydrogen</td><td>1.0</td><td>6,583</td><td>326</td><td>0.012320</td></tr>
+</table></div>
+<p class="mute">These are different tasks, so the costs don’t show what routing saves.</p>
+
+<h2>Known gaps</h2>
+<ul>
+<li>Fallback escalation is unverified.</li>
+<li>Human approval for destructive operations is in the policy but not enforced by the router.</li>
+<li>Routing relies on message length and keywords, not a validated classifier.</li>
+<li>No Best-configuration run or controlled A/B comparison has been completed.</li>
+</ul>
+</main>
+<script>
+const P=[/\barchitecture\b/i,/\brefactor\b/i,/\bdebug(ging)?\b/i,/\bsecurity\b/i,/\bauthentication\b/i,/\bauthorization\b/i,/\bproduction\b/i,/\bdatabase migration\b/i,/\bmultiple files\b/i,/\bperformance optimization\b/i,/\bcomplex\b/i,/\broot cause\b/i];
+const $=id=>document.getElementById(id);
+let H=[];try{H=JSON.parse(localStorage.getItem("routes"))||[]}catch(e){}
+const show=()=>{$("hist").replaceChildren(...H.map(t=>{const li=document.createElement("li");li.textContent=t;return li}))};
+$("go").onclick=()=>{const t=$("q").value.trim(),o=$("out");o.hidden=false;if(!t){o.textContent="Type a task first.";return}
+const m=P.map(r=>t.match(r)).filter(Boolean).map(x=>x[0]),s=m.length>0||t.length>1800;
+o.className=s?"route b":"route";const model=s?"Gemini 4 Hydrogen":"GPT-6 Luna";
+o.textContent=model+": "+(m.length?"matched “"+m.join("”, “")+"”":s?"the task is over 1,800 characters":"no complex keywords found");
+H=[model+" for “"+t.slice(0,80)+"”",...H].slice(0,5);show();try{localStorage.setItem("routes",JSON.stringify(H))}catch(e){}};
+show();
+const T=[["Copier","1.0",7,0,0,"7 of 7 passed"],["FuseSoC","1.0",15,0,0,"15 of 15 passed"],["PyInfra","0.0",11,2,0,"11 passed, 2 failed (SSH connect timeout)"],["Hermes Web UI","0.0",4,4,0,"4 passed, 4 failed (skip-onboarding variable, API key)"],["ytmusicapi","0.0",0,0,24,"24 tests not found, inconclusive"]];
+document.getElementById("tasks").innerHTML=T.map(([n,r,p,f,x,s])=>`<div class="task"><div class="row"><strong>${n}</strong><span>Reward ${r}</span></div><div class="cells" aria-hidden="true">${"<i></i>".repeat(p)+'<i class="f"></i>'.repeat(f)+'<i class="n"></i>'.repeat(x)}</div><p class="mute">${s}</p></div>`).join("");
+</script>
+</body>
+</html>
